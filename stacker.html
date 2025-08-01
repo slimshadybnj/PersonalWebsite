@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacker Game</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stacker-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        #stacker-canvas {
+            background: #101c36;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0a1626;
+            display: block;
+        }
+        .instructions {
+            color: #4fd1c5;
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">AllStarCode</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="stacker.html">Stacker Game</a></li>
+        </ul>
+        <button id="toggle-style" class="toggle-style-btn">Press Me!</button>
+    </nav>
+    <div class="stacker-container">
+        <canvas id="stacker-canvas" width="400" height="600"></canvas>
+        <button id="restart-btn" style="display:none;margin-top:1rem;padding:0.5rem 1.5rem;font-size:1.1rem;background:#e94560;color:#fff;border:none;border-radius:8px;cursor:pointer;">Restart</button>
+        <div class="instructions">
+            <p>Use the <b>Left</b> and <b>Right</b> arrow keys to move the platform.<br>
+            Stack as many falling boxes as you can!</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+    // Stacker Game
+    const canvas = document.getElementById('stacker-canvas');
+    const ctx = canvas.getContext('2d');
+    const WIDTH = canvas.width;
+    const HEIGHT = canvas.height;
+    const PLATFORM_WIDTH = 80;
+    const PLATFORM_HEIGHT = 15;
+    const BOX_SIZE = 40;
+    const BOX_SPEED = 3;
+    let platformX = WIDTH / 2 - PLATFORM_WIDTH / 2;
+    let platformY = HEIGHT - PLATFORM_HEIGHT - 10;
+    let leftPressed = false;
+    let rightPressed = false;
+    let boxes = [];
+    let stack = [];
+    let gameOver = false;
+    let score = 0;
+
+    function randomBoxX() {
+        return Math.random() * (WIDTH - BOX_SIZE);
+    }
+    function spawnBox() {
+        boxes.push({
+            x: randomBoxX(),
+            y: -BOX_SIZE,
+            color: `hsl(${Math.random()*360},70%,60%)`, 
+            inStack:false 
+        });
+            
+    }
+    function drawPlatform() {
+        ctx.fillStyle = '#4fd1c5';
+        ctx.fillRect(platformX, platformY, PLATFORM_WIDTH, PLATFORM_HEIGHT);
+    }
+    function drawBoxes() {
+        for (const box of boxes) {
+            ctx.fillStyle = box.color;
+            ctx.fillRect(box.x, box.y, BOX_SIZE, BOX_SIZE);
+        }
+        for (const box of stack) {
+            ctx.fillStyle = box.color;
+            ctx.fillRect(box.x, box.y, BOX_SIZE, BOX_SIZE);
+        }
+    }
+    function drawScore() {
+        ctx.fillStyle = '#fff';
+        ctx.font = '20px Arial';
+        ctx.fillText('Score: ' + score, 10, 30);
+    }
+    function update() {
+        if (leftPressed) platformX -= 6;
+        if (rightPressed) platformX += 6;
+        platformX = Math.max(0, Math.min(WIDTH - PLATFORM_WIDTH, platformX));
+        // Move boxes
+        for (const box of boxes) {
+            box.y += BOX_SPEED;
+        }
+        // Check for collisions
+        for (let i = boxes.length - 1; i >= 0; i--) {
+            const box = boxes[i];
+            // Platform or stack collision
+            let stackTopY = platformY;
+            if (stack.length > 0) {
+                // The y of the top box in the stack
+                stackTopY = stack[stack.length - 1].y;
+            }
+            // If box lands on platform or on top of stack
+            if (
+                box.y + BOX_SIZE >= stackTopY &&
+                box.x + BOX_SIZE > platformX &&
+                box.x < platformX + PLATFORM_WIDTH &&
+                box.y + BOX_SIZE <= stackTopY + BOX_SPEED + 2
+            ) {
+                let newY = stackTopY - BOX_SIZE;
+                stack.push({ x: box.x, y: newY, color: box.color });
+                boxes.splice(i, 1);
+                score++;
+                continue;
+            }
+            // Missed
+            if (box.y > HEIGHT) {
+                gameOver = true;
+            }
+        }
+    }
+    function draw() {
+        ctx.clearRect(0, 0, WIDTH, HEIGHT);
+        drawPlatform();
+        drawBoxes();
+        drawScore();
+        if (gameOver) {
+            ctx.fillStyle = '#e94560';
+            ctx.font = '32px Arial';
+            ctx.fillText('Game Over!', WIDTH/2 - 80, HEIGHT/2);
+            ctx.font = '20px Arial';
+            ctx.fillText('Final Score: ' + score, WIDTH/2 - 60, HEIGHT/2 + 40);
+            document.getElementById('restart-btn').style.display = 'block';
+        } else {
+            document.getElementById('restart-btn').style.display = 'none';
+        }
+    }
+    function loop() {
+        if (!gameOver) {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        } else {
+            draw();
+        }
+    }
+    // Controls
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') leftPressed = true;
+        if (e.key === 'ArrowRight') rightPressed = true;
+    });
+    document.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft') leftPressed = false;
+        if (e.key === 'ArrowRight') rightPressed = false;
+    });
+    // Start game
+    function startGame() {
+        boxes = [];
+        stack = [];
+        gameOver = false;
+        score = 0;
+        platformX = WIDTH / 2 - PLATFORM_WIDTH / 2;
+        spawnBox();
+        if (window.stackerInterval) clearInterval(window.stackerInterval);
+        window.stackerInterval = setInterval(() => {
+            if (!gameOver) spawnBox();
+        }, 1200);
+        loop();
+    }
+
+    // Clear interval when leaving the page
+    window.addEventListener('beforeunload', function() {
+        if (window.stackerInterval) clearInterval(window.stackerInterval);
+    });
+    window.addEventListener('pagehide', function() {
+        if (window.stackerInterval) clearInterval(window.stackerInterval);
+    });
+    document.getElementById('restart-btn').onclick = function() {
+        this.style.display = 'none';
+        startGame();
+    };
+    startGame();
+    </script>
+</body>
+</html>

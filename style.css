@@ -1,0 +1,218 @@
+/* Balls background canvas */
+#balls-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+body > *:not(#balls-canvas) {
+    position: relative;
+    z-index: 1;
+}
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a1626;
+    color: #e0e6ed;
+}
+
+/* Toggle Style Button */
+.toggle-style-btn {
+    margin-left: 2rem;
+    padding: 0.5rem 1.2rem;
+    background: #4fd1c5;
+    color: #101c36;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 8px #0a1626;
+}
+
+.toggle-style-btn:hover {
+    background: #fff;
+    color: #162447;
+}
+
+body.alt-theme {
+    background: #fffbe7;
+    color: #222;
+}
+
+.alt-theme .navbar {
+    background: #ffe082;
+    color: #222;
+}
+
+.alt-theme .logo {
+    color: #ff9800;
+    text-shadow: none;
+}
+
+.alt-theme .nav-links a {
+    color: #222;
+}
+
+.alt-theme .nav-links a:hover {
+    color: #ff9800;
+}
+
+.alt-theme .hero {
+    background: #fffde4;
+    border-bottom: 2px solid #ff9800;
+}
+
+.alt-theme .profile-img {
+    border: 4px solid #ff9800;
+}
+
+.alt-theme .github-link {
+    background: #ff9800;
+    color: #fff;
+}
+
+.alt-theme .github-link:hover {
+    background: #ffe082;
+    color: #222;
+}
+
+.alt-theme section {
+    background: #fffde4;
+    border-left: 4px solid #ff9800;
+}
+
+.alt-theme h1, .alt-theme h2 {
+    color: #ff9800;
+    text-shadow: none;
+}
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a1626;
+    color: #e0e6ed;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101c36;
+    color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #4fd1c5;
+    text-shadow: 0 2px 8px #0a1626;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: #e0e6ed;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #4fd1c5;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem 2rem 1rem;
+    background: #162447;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #4fd1c5;
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 4px solid #4fd1c5;
+    box-shadow: 0 2px 12px #0a1626;
+}
+
+.github-link {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: #4fd1c5;
+    color: #101c36;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 8px #0a1626;
+}
+
+.github-link:hover {
+    background: #fff;
+    color: #162447;
+}
+
+section {
+    max-width: 700px;
+    margin: 2rem auto;
+    background: #101c36;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(10,22,38,0.2);
+    border-left: 4px solid #4fd1c5;
+}
+
+h1, h2 {
+    color: #4fd1c5;
+    text-shadow: 0 2px 8px #0a1626;
+}
+
+a {
+    color: #4fd1c5;
+}
+
+a:hover {
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+    .hero {
+        padding: 2rem 0.5rem;
+    }
+    section {
+        padding: 1rem;
+    }
+}
